@@ -1316,6 +1316,9 @@ function rewardTxt(r){if(!r)return "";const a=[];if(r.gold)a.push(`${r.gold} boo
 function dLeft(t){const ms=Date.parse(t)-Date.now(); if(ms<=0) return "terminé"; const d=Math.floor(ms/86400000), h=Math.floor(ms%86400000/3600000), m=Math.floor(ms%3600000/60000);
   return d?`${d} j ${h} h`:h?`${h} h ${String(m).padStart(2,"0")}`:`${m} min`}
 const GAME_NAMES={kart:"Kart rétro"};
+// parties restantes, ou null si le jeu est illimité
+function gLeft(){return game&&game.max_tries?Math.max(0,game.max_tries-(game.my_starts||0)):null}
+function leftTxt(n){return n===0?"Tu as joué toutes tes parties":`Il te reste ${n} partie${n>1?"s":""}`}
 function viewGame(){
   if(!game) return `<h2>Jeu de la semaine</h2><div class="empty">Pas de jeu en ce moment… le prochain arrive bientôt.</div>`;
   const rw=game.rewards||[], b=game.board||[], live=game.live, my=b.findIndex(x=>x.player===uid);
@@ -1328,14 +1331,14 @@ function viewGame(){
       <p class="gm-desc">${esc(game.descr||"")}</p>
       <div class="gm-meta">${live?`<span>Fin dans <b>${dLeft(game.ends_at)}</b></span>`:`<span><b>Terminé</b> · récompenses distribuées</span>`}
         <span>${game.score_mode==="score"?"Ton meilleur score":"Ton meilleur temps"} : <b>${my>=0?gBest(b[my].best):"–"}</b>${my>=0?` · ${rankLbl(my)}`:""}</span></div>
-      ${live?`<button class="btn gm-play" data-act="gameplay">JOUER</button>`:""}
+      ${live?(gLeft()===0?`<b>${leftTxt(0)}. Ton meilleur score est gardé.</b>`:`<button class="btn gm-play" data-act="gameplay">JOUER</button>${gLeft()!=null?`<p style="margin:10px 0 0">${leftTxt(gLeft())} sur ${game.max_tries}.</p>`:""}`):""}
     </div>
     ${nxt}
     <h3>À gagner : le top ${rw.length} est récompensé</h3><div class="gm-pods">${pod}</div>
     <h3>Classement</h3>
     ${b.length?`<div class="tablewrap"><table class="lb gm-lb"><thead><tr><th>#</th><th>Joueur</th><th>${game.score_mode==="score"?"Meilleur score":"Meilleur temps"}</th><th>Essais</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
       :`<div class="empty">${game.score_mode==="score"?"Personne n'a encore joué. À toi de poser le premier score !":"Personne n'a encore de temps. À toi de poser le premier chrono !"}</div>`}
-    <p class="sub">Essais illimités : seul ton meilleur ${game.score_mode==="score"?"score":"temps"} compte. Les boosters sont distribués automatiquement à la fin de la semaine.</p>`;
+    <p class="sub">${game.max_tries?`${game.max_tries} parties maximum par personne`:"Essais illimités"} : seul ton meilleur ${game.score_mode==="score"?"score":"temps"} compte. Les boosters sont distribués automatiquement à la fin de la semaine.</p>`;
 }
 
 function playFlappy(){
@@ -2074,7 +2077,8 @@ const COULEURS=(()=>{
     if(S)return;const ov=document.createElement("div");ov.className="mg-ov co";
     ov.innerHTML=`<div class="co-in"><div class="co-top"><button class="mg-x" aria-label="Quitter">×</button><div class="co-steps" aria-hidden="true"></div><div class="co-tot"></div></div><div class="co-body" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>`;
     document.body.appendChild(ov);document.body.classList.add("mg-open");S={ov,opts,state:"intro"};
-    q(".mg-x").onclick=close;addEventListener("keydown",kd);intro()}
+    q(".mg-x").onclick=quit;addEventListener("keydown",kd);intro()}
+  function quit(){if(S.opts.left()!=null&&(S.state==="play"||S.state==="show")&&!confirm("Quitter maintenant ? Cette partie sera comptée et ton score sera perdu."))return;close()}
   function body(h){q(".co-body").innerHTML=h}
   function top(){q(".co-steps").innerHTML=S.list?S.list.map((_,i)=>`<i class="${i<=S.i?"on":""}"></i>`).join(""):"";q(".co-tot").textContent=S.list?`${S.tot} pts`:""}
   function intro(msg){
@@ -2082,8 +2086,9 @@ const COULEURS=(()=>{
     body(`<div class="co-card"><h2>La Bonne Couleur</h2>
       <p>On a retiré la couleur des logos et des produits du groupe. À toi de la retrouver de mémoire : 10 images, ${SEC} secondes chacune.</p>
       <p>Plus tu es proche de la vraie couleur, plus tu marques, jusqu'à 100 points par image.${b!=null?` Ton record : <b>${b} points</b>.`:""}</p>
+      ${S.opts.left()!=null?`<p><b>${leftTxt(S.opts.left())}.</b> Une partie commencée compte, même si tu la quittes.</p>`:""}
       ${msg?`<p role="alert"><b>${esc(msg)}</b></p>`:""}
-      <div class="co-btns"><button class="co-btn" data-go>Commencer</button></div></div>`);
+      <div class="co-btns"><button class="co-btn" data-go ${S.opts.left()===0?"disabled":""}>Commencer</button></div></div>`);
     q("[data-go]").onclick=start;q("[data-go]").focus()}
   async function start(){
     if(S.state==="load")return;const me0=S;S.state="load";const b=q("[data-go]");if(b){b.disabled=true;b.textContent="Chargement…"}
@@ -2128,13 +2133,13 @@ const COULEURS=(()=>{
     const me0=S,ms=Math.round(performance.now()-S.t0),sc=S.tot;S.state="end";let extra="Enregistrement du score…";
     const draw=()=>{body(`<div class="co-card"><div class="co-pc">${sc}<small> / 1000</small></div><p class="co-say" role="status" style="margin-top:10px">${extra}</p>
       <ul class="co-list">${S.done.map(r=>`<li><i style="background:${css(r.mine)}"></i><i style="background:${r.it.hex}"></i><span>${esc(r.it.n)}, ${esc(r.it.d)}</span><b>${r.pts}</b></li>`).join("")}</ul>
-      <div class="co-btns"><button class="co-btn" data-go ${S.saving?"disabled":""}>Rejouer</button><button class="co-btn ghost" data-q>Voir le classement</button></div></div>`);
-      q("[data-go]").onclick=start;q("[data-q]").onclick=close};
+      <div class="co-btns">${S.opts.left()===0?"":`<button class="co-btn" data-go ${S.saving?"disabled":""}>Rejouer${S.opts.left()!=null?` (encore ${S.opts.left()})`:""}</button>`}<button class="co-btn ghost" data-q>Voir le classement</button></div></div>`);
+      const g=q("[data-go]");if(g)g.onclick=start;q("[data-q]").onclick=close};
     S.saving=true;draw();
     try{extra=await S.opts.onDone(sc,ms)||""}catch(e){extra=esc(errMsg(e))}
     if(S!==me0)return;S.saving=false;draw()}
   function kd(e){
-    if(!S)return;if(e.key==="Escape"){e.preventDefault();return close()}
+    if(!S)return;if(e.key==="Escape"){e.preventDefault();return quit()}
     if(S.state!=="play")return;
     if(e.key==="Enter"){e.preventDefault();if(S.col&&!e.repeat)valid();return}
     const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();
@@ -2147,7 +2152,8 @@ function playCouleurs(){
   const myBest=()=>{const x=(game.board||[]).find(r=>r.player===uid);return x?x.best:null};
   COULEURS.open({
     getBest:myBest,
-    onStart:()=>{run=rpc("game_start",{game_id:gid});return run},
+    left:gLeft,
+    onStart:async()=>{run=rpc("game_start",{game_id:gid});const id=await run;if(game)game.my_starts=(game.my_starts||0)+1;return id},
     onDone:async(score,ms)=>{const id=await run;
       const r=await rpc("game_finish",{run_id:id,ms,score});try{await loadGame()}catch(e){}
       return `${r.record?"<b>Nouveau record !</b> ":""}${rankLbl(r.rank-1)} au classement`},
