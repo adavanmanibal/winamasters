@@ -1089,6 +1089,54 @@ body.mg-open{overflow:hidden}
 .gm-who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){.gm-pods{grid-template-columns:repeat(5,1fr)!important;gap:5px!important}.gm-pod{padding:7px 2px!important}.gm-pod .gm-rk{font-size:13px}.gm-pod .gm-rw{font-size:10px}.gm-pod .gm-rw b{font-size:16px}.gm-who{font-size:10px}}
 
+/* ---------- La Bonne Couleur ---------- */
+.gm-couleurs{background:linear-gradient(180deg,rgba(11,16,28,.45),rgba(11,16,28,.93)),linear-gradient(90deg,#c8232c,#e4b900,#b2cb0e,#00a131,#1d4f91,#7a2432);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.gm-couleurs::before,.gm-couleurs::after{display:none}
+.gm-couleurs .gm-title{font-family:inherit;font-stretch:120%;letter-spacing:-.01em;text-transform:none;text-shadow:none}
+.gm-couleurs .gm-kick{color:#fff;opacity:.8}
+.gm-couleurs .gm-play{font-family:inherit;letter-spacing:.02em;background:#fff;color:#141a30;box-shadow:none;animation:none}
+.mg-ov.co{background:#1b1e24;font-family:"Archivo",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:auto}
+.co-in{width:100%;max-width:1020px;margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column}
+.co-top{display:flex;align-items:center;gap:14px;min-height:48px}
+.co-top .mg-x{position:static;flex:none}
+.co-steps{flex:1;display:flex;gap:5px}.co-steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.16)}.co-steps i.on{background:#fff}
+.co-tot{font-weight:800;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.co-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden;margin:8px 0 14px}.co-bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:0 50%}.co-bar.low i{background:#ff6b5e}
+.co-play{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.co-pic{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#2b2f37;border-radius:18px;padding:22px}
+.co-pic canvas{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.co-pic .co-cv{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.co-name{font-weight:700;font-size:16px;text-align:center}.co-name small{display:block;font-weight:500;font-size:13px;opacity:.7}
+.co-ctl{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.co-sec{font-weight:800;font-stretch:115%;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.co-pad{position:relative;flex:1;min-height:180px;border-radius:16px;cursor:crosshair;touch-action:none;outline-offset:4px}
+.co-pad:focus-visible{outline:3px solid #fff}
+.co-pad .co-dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);pointer-events:none}
+.co-tip{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:10px;background:rgba(16,18,22,.86);font-size:14px;text-align:center;pointer-events:none}
+.co-btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:15px 20px;background:#fff;color:#141a30;cursor:pointer;width:100%}
+.co-btn:disabled{opacity:.35;cursor:default}.co-btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.co-btn:focus-visible{outline:3px solid #8fb3ff;outline-offset:3px}
+.co-sw{min-height:0;border-radius:18px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr}
+.co-sw div{padding:16px 18px;font-weight:700;font-size:15px;display:flex;align-items:flex-start;min-height:88px}.co-sw div:last-child{align-items:flex-end}
+.co-res{display:flex;flex-direction:column;gap:12px;min-height:0}
+.co-pc{font-weight:800;font-stretch:115%;font-size:72px;line-height:1;font-variant-numeric:tabular-nums}.co-pc small{font-size:32px}
+.co-say{font-size:18px;font-weight:600;line-height:1.35}
+.co-res .co-pic{flex:1;padding:16px}
+.co-card{margin:auto;width:100%;max-width:440px;padding:12px 0 20px}
+.co-card h2{font-size:32px;margin:0 0 10px;color:#fff}.co-card p{font-size:16px;line-height:1.5;margin:0 0 18px}
+.co-card .co-btns{display:flex;flex-direction:column;gap:10px}
+.co-list{list-style:none;margin:0 0 18px;padding:0}.co-list li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14.5px}
+.co-list i{width:26px;height:20px;flex:none}.co-list i:first-child{border-radius:5px 0 0 5px}.co-list i+i{border-radius:0 5px 5px 0;margin-left:-10px}
+.co-list b{margin-left:auto;font-variant-numeric:tabular-nums}
+@media (max-width:719px){
+  .co-play{grid-template-columns:1fr;grid-template-rows:minmax(150px,38%) 1fr;gap:12px}
+  .co-pic{padding:14px;gap:8px}.co-name{font-size:15px}.co-name small{display:inline;margin-left:6px}
+  .co-ctl{position:relative;gap:10px}.co-sec{font-size:26px}
+  .co-res .co-pic{padding:12px}.co-pc{font-size:52px}
+}
+@media (max-height:480px) and (min-width:560px){.co-play{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:14px}.co-sec{font-size:22px}.co-pad{min-height:110px}.co-btn{padding:10px}.co-pic{padding:10px}.co-pc{font-size:44px}}
+@media (max-width:719px) and (max-height:600px){.co-res .co-pic{display:none}.co-res{justify-content:space-between}}
+
 /* ---------- fluidité et finitions (mobile d'abord) ---------- */
 html{-webkit-text-size-adjust:100%}
 button,a,summary,select,[data-act],[data-tab]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -1971,6 +2019,141 @@ function playBrill(){
       return `${r.record?"<b>Nouveau record !</b> ":""}${rankLbl(r.rank-1)} au classement`},
     onClose:()=>{try{render(true)}catch(e){}}});
 }
+/* ---------- La Bonne Couleur (retrouver la couleur des logos et produits) ---------- */
+const COULEURS=(()=>{
+  const SEC=20, VIF=.7;
+  // hex = vraie couleur à retrouver, tol = écart minimum que le carré permet d'atteindre
+  const ITEMS=[
+    {img:"jeu-couleurs/abnet.png",n:"ABNET",d:"les lettres",hex:"#df0023"},
+    {img:"jeu-couleurs/abnet.png",n:"ABNET",d:"les deux virgules",hex:"#00a131"},
+    {img:"jeu-couleurs/gs27.png",n:"GS27",d:"le contour",hex:"#b2cb0e"},
+    {img:"jeu-couleurs/gs27-moto.png",n:"GS27 Moto",d:"l'éclaboussure",hex:"#a0c83e",tol:.021},
+    {img:"jeu-couleurs/restom.png",n:"Restom",d:"le fond du logo",hex:"#71191a",tol:.021},
+    {img:"jeu-couleurs/spheretech.png",n:"Spheretech",d:"le blason",hex:"#84a813"},
+    {img:"produits/restom-28.png",n:"Restom LDR 6400",d:"le bidon",hex:"#e4b900"},
+    {img:"produits/restom-29.png",n:"Restom YellowLight 8870",d:"le bouchon",hex:"#c49900"},
+    {img:"produits/restom-38.png",n:"Restom Cooler 6070",d:"le liquide",hex:"#821400"},
+    {img:"produits/restom-40.png",n:"Restom Antico Radia 6080",d:"le liquide",hex:"#a20208"}];
+  const LIN=Float32Array.from({length:256},(_,i)=>{const c=i/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});
+  const GAM=Uint8ClampedArray.from({length:4097},(_,i)=>{const c=i/4096;return Math.round(255*(c<=.0031308?c*12.92:1.055*c**(1/2.4)-.055))});
+  const gam=v=>GAM[v<=0?0:v>=1?4096:Math.round(v*4096)];
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const css=c=>`rgb(${c.map(Math.round).join(",")})`;
+  function lab(r,g,b){r=LIN[Math.round(r)];g=LIN[Math.round(g)];b=LIN[Math.round(b)];
+    const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+    return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]}
+  function hue(h){h=((h%360)+360)%360;const f=n=>{const k=(n+h/60)%6;return 255*(1-Math.max(0,Math.min(k,4-k,1)))};return [f(5),f(3),f(1)]}
+  function pick(x,y,off){const c=hue(off+x*360);return y<=VIF?c.map(v=>v*y/VIF):c.map(v=>v+(255-v)*(y-VIF)/(1-VIF))}
+  function precision(c,it){const a=lab(...c),b=lab(...rgb(it.hex)),d=Math.max(0,Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])-(it.tol||0)-.004);return 100*Math.exp(-((d/.24)**1.3))}
+  const ink=c=>lab(...c)[0]>.62?"#141a30":"#fff";
+
+  /* L'image garde ses ombres et ses reflets : seule la partie de la bonne teinte change de couleur. */
+  const cache={};
+  function load(it){return cache[it.img]=cache[it.img]||new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete cache[it.img];ko(new Error("Une image n'a pas pu être chargée. Réessaie."))};i.src=it.img})}
+  function prepare(im,it){
+    const c=document.createElement("canvas"),k=Math.min(1,900/im.naturalWidth);c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    let x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);
+    let D=x.getImageData(0,0,c.width,c.height),w=c.width,x0=w,x1=0,y0=c.height,y1=0;
+    for(let y=0;y<c.height;y++)for(let i=0;i<w;i++)if(D.data[(y*w+i)*4+3]>12){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+    D=x.getImageData(x0,y0,x1-x0+1,y1-y0+1);c.width=D.width;c.height=D.height;x=c.getContext("2d",{willReadFrequently:true});
+    const t=lab(...rgb(it.hex)),C=Math.hypot(t[1],t[2]),ua=t[1]/C,ub=t[2]/C,idx=[],val=[];
+    for(let p=0;p<D.data.length;p+=4){if(!D.data[p+3])continue;const o=lab(D.data[p],D.data[p+1],D.data[p+2]),ch=Math.hypot(o[1],o[2]);if(ch<.012)continue;
+      const pr=o[1]*ua+o[2]*ub,cos=pr/ch;if(cos<.8)continue;
+      idx.push(p);val.push(o[0],pr/C)}
+    return {c,x,src:D,out:new ImageData(new Uint8ClampedArray(D.data),D.width,D.height),idx,val:Float32Array.from(val),t}}
+  function paint(P,col){
+    const n=lab(...col),d=P.out.data,V=P.val,dL=n[0]-P.t[0];
+    for(let i=0;i<P.idx.length;i++){const p=P.idx[i],q=V[i*2+1],L=V[i*2]+Math.min(1,q)*dL,a=q*n[1],b=q*n[2];
+      let l=L+.3963377774*a+.2158037573*b,m=L-.1055613458*a-.0638541728*b,s=L-.0894841775*a-1.291485548*b;l*=l*l;m*=m*m;s*=s*s;
+      d[p]=gam(4.0767416621*l-3.3077115913*m+.2309699292*s);d[p+1]=gam(-1.2684380046*l+2.6097574011*m-.3413193965*s);d[p+2]=gam(-.0041960863*l-.7034186147*m+1.707614701*s)}
+    P.x.putImageData(P.out,0,0)}
+
+  let S=null;
+  const q=s=>S.ov.querySelector(s);
+  function open(opts){
+    if(S)return;const ov=document.createElement("div");ov.className="mg-ov co";
+    ov.innerHTML=`<div class="co-in"><div class="co-top"><button class="mg-x" aria-label="Quitter">×</button><div class="co-steps" aria-hidden="true"></div><div class="co-tot"></div></div><div class="co-body" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>`;
+    document.body.appendChild(ov);document.body.classList.add("mg-open");S={ov,opts,state:"intro"};
+    q(".mg-x").onclick=close;addEventListener("keydown",kd);intro()}
+  function body(h){q(".co-body").innerHTML=h}
+  function top(){q(".co-steps").innerHTML=S.list?S.list.map((_,i)=>`<i class="${i<=S.i?"on":""}"></i>`).join(""):"";q(".co-tot").textContent=S.list?`${S.tot} pts`:""}
+  function intro(msg){
+    S.state="intro";S.list=null;top();const b=S.opts.getBest();
+    body(`<div class="co-card"><h2>La Bonne Couleur</h2>
+      <p>On a retiré la couleur des logos et des produits du groupe. À toi de la retrouver de mémoire : 10 images, ${SEC} secondes chacune.</p>
+      <p>Plus tu es proche de la vraie couleur, plus tu marques, jusqu'à 100 points par image.${b!=null?` Ton record : <b>${b} points</b>.`:""}</p>
+      ${msg?`<p role="alert"><b>${esc(msg)}</b></p>`:""}
+      <div class="co-btns"><button class="co-btn" data-go>Commencer</button></div></div>`);
+    q("[data-go]").onclick=start;q("[data-go]").focus()}
+  async function start(){
+    if(S.state==="load")return;const me0=S;S.state="load";const b=q("[data-go]");if(b){b.disabled=true;b.textContent="Chargement…"}
+    try{await Promise.all(ITEMS.map(load));if(S!==me0)return;const id=await S.opts.onStart();if(!id)throw new Error("La partie n'a pas pu démarrer. Réessaie.")}
+    catch(e){if(S===me0)intro(errMsg(e));return}
+    if(S!==me0)return;
+    const l=[...ITEMS];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
+    // jamais deux fois le même logo d'affilée
+    for(let i=1;i<l.length;i++)if(l[i].img===l[i-1].img){const j=(i+4)%l.length;[l[i],l[j]]=[l[j],l[i]];break}
+    S.list=l;S.i=-1;S.tot=0;S.done=[];S.t0=performance.now();next()}
+  async function next(){
+    const me0=S;S.i++;if(S.i>=S.list.length){S.i--;return end()}
+    const it=S.list[S.i],im=await load(it);if(S!==me0)return;
+    S.P=prepare(im,it);S.off=Math.random()*360;S.pos=null;S.col=null;S.dirty=false;S.state="play";top();paint(S.P,[150,150,150]);
+    body(`<div class="co-bar"><i></i></div><div class="co-play"><div class="co-pic"><div class="co-cv"></div><div class="co-name">${esc(it.n)}<small>${esc(it.d)}</small></div></div>
+      <div class="co-ctl"><div class="co-sec" aria-hidden="true">${SEC},0</div><div class="co-pad" tabindex="0" role="application" aria-label="Carré de couleurs : gauche et droite pour la teinte, haut plus foncé, bas plus clair"><div class="co-tip">Touche le carré pour choisir une couleur. En haut plus foncé, en bas plus clair.</div></div><button class="co-btn" data-ok disabled>Valider</button></div></div>`);
+    q(".co-cv").appendChild(S.P.c);
+    const pad=q(".co-pad"),st=[[0,hue(S.off)]];for(let h=Math.ceil(S.off/60)*60;h<S.off+360;h+=60)st.push([(h-S.off)/3.6,hue(h)]);st.push([100,hue(S.off)]);
+    pad.style.background=`linear-gradient(#000,rgba(0,0,0,0) ${VIF*100}%),linear-gradient(rgba(255,255,255,0) ${VIF*100}%,#fff),linear-gradient(90deg,${st.map(([p,c])=>`${css(c)} ${p.toFixed(2)}%`).join(",")})`;
+    const mv=e=>{const r=pad.getBoundingClientRect();set((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)};let on=false;
+    pad.onpointerdown=e=>{on=true;try{pad.setPointerCapture(e.pointerId)}catch(_){}mv(e)};pad.onpointermove=e=>{if(on)mv(e)};pad.onpointerup=pad.onpointercancel=()=>{on=false};
+    q("[data-ok]").onclick=()=>valid();pad.focus({preventScroll:true});
+    S.end=performance.now()+SEC*1000;tick()}
+  function set(x,y){
+    if(S.state!=="play")return;x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));S.pos=[x,y];S.col=pick(x,y,S.off);
+    const pad=q(".co-pad");let d=pad.querySelector(".co-dot");if(!d){pad.innerHTML=`<div class="co-dot"></div>`;d=pad.firstChild;q("[data-ok]").disabled=false}
+    d.style.left=x*100+"%";d.style.top=y*100+"%";d.style.background=css(S.col);S.dirty=true}
+  function tick(){
+    if(!S||S.state!=="play")return;const left=Math.max(0,S.end-performance.now());
+    q(".co-sec").textContent=(left/1000).toFixed(1).replace(".",",");q(".co-bar i").style.transform=`scaleX(${left/(SEC*1000)})`;q(".co-bar").classList.toggle("low",left<5000);
+    if(S.dirty){S.dirty=false;paint(S.P,S.col)}
+    if(left<=0)return valid();S.raf=requestAnimationFrame(tick)}
+  function say(p,none){return none?"Temps écoulé, tu n'as pas choisi de couleur.":p>=97?"Impossible de faire la différence à l'œil nu.":p>=90?"Très proche, il manque un rien.":p>=75?"Pas mal, tu avais la bonne idée.":p>=50?"Tu chauffes, mais ce n'est pas encore ça.":"Pas cette fois. Compare avec la vraie."}
+  function valid(){
+    if(!S||S.state!=="play")return;S.state="show";cancelAnimationFrame(S.raf);
+    const it=S.list[S.i],real=rgb(it.hex),none=!S.col,mine=S.col||[150,150,150],p=none?0:precision(mine,it),pts=Math.round(p);
+    S.tot+=pts;S.done.push({it,mine,pts});top();paint(S.P,real);const last=S.i===S.list.length-1;
+    body(`<div class="co-play" style="margin-top:14px"><div class="co-sw"><div style="background:${css(mine)};color:${ink(mine)}">${none?"Pas de réponse":"Ta couleur"}</div><div style="background:${it.hex};color:${ink(real)}">La vraie</div></div>
+      <div class="co-res"><div><div class="co-pc">${pts}<small> / 100</small></div><div class="co-say">${say(p,none)}</div></div><div class="co-pic"><div class="co-cv"></div><div class="co-name">${esc(it.n)}<small>${esc(it.d)}</small></div></div><button class="co-btn" data-nx>${last?"Voir mon score":"Suivant"}</button></div></div>`);
+    q(".co-cv").appendChild(S.P.c);q("[data-nx]").onclick=e=>{e.currentTarget.disabled=true;next()};q("[data-nx]").focus({preventScroll:true})}
+  async function end(){
+    const me0=S,ms=Math.round(performance.now()-S.t0),sc=S.tot;S.state="end";let extra="Enregistrement du score…";
+    const draw=()=>{body(`<div class="co-card"><div class="co-pc">${sc}<small> / 1000</small></div><p class="co-say" role="status" style="margin-top:10px">${extra}</p>
+      <ul class="co-list">${S.done.map(r=>`<li><i style="background:${css(r.mine)}"></i><i style="background:${r.it.hex}"></i><span>${esc(r.it.n)}, ${esc(r.it.d)}</span><b>${r.pts}</b></li>`).join("")}</ul>
+      <div class="co-btns"><button class="co-btn" data-go ${S.saving?"disabled":""}>Rejouer</button><button class="co-btn ghost" data-q>Voir le classement</button></div></div>`);
+      q("[data-go]").onclick=start;q("[data-q]").onclick=close};
+    S.saving=true;draw();
+    try{extra=await S.opts.onDone(sc,ms)||""}catch(e){extra=esc(errMsg(e))}
+    if(S!==me0)return;S.saving=false;draw()}
+  function kd(e){
+    if(!S)return;if(e.key==="Escape"){e.preventDefault();return close()}
+    if(S.state!=="play")return;
+    if(e.key==="Enter"){e.preventDefault();if(S.col&&!e.repeat)valid();return}
+    const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();
+    const s=e.shiftKey?.05:.01,[x,y]=S.pos||[.5,.5];set(x+k[0]*s,y+k[1]*s)}
+  function close(){if(!S)return;cancelAnimationFrame(S.raf);S.ov.remove();document.body.classList.remove("mg-open");removeEventListener("keydown",kd);const cb=S.opts.onClose;S=null;cb&&cb()}
+  return {open,_s:()=>S,_t:{pick,precision,ITEMS,rgb}};
+})();
+function playCouleurs(){
+  let run=null;const gid=game.id;
+  const myBest=()=>{const x=(game.board||[]).find(r=>r.player===uid);return x?x.best:null};
+  COULEURS.open({
+    getBest:myBest,
+    onStart:()=>{run=rpc("game_start",{game_id:gid});return run},
+    onDone:async(score,ms)=>{const id=await run;
+      const r=await rpc("game_finish",{run_id:id,ms,score});try{await loadGame()}catch(e){}
+      return `${r.record?"<b>Nouveau record !</b> ":""}${rankLbl(r.rank-1)} au classement`},
+    onClose:()=>{try{render(true)}catch(e){}}});
+}
+
 /* ---------- La Cloche de 10h ---------- */
 const CLOCHE=(()=>{
   const N=5, PEN=1000, LATE=1500, MIN_RT=90, SPEED=30; // horloge : 1 s réelle = 30 s au bureau
@@ -3490,7 +3673,7 @@ document.addEventListener("click",async e=>{
   if(ds.upl){uploadFor(ds.upl);return}
   switch(ds.act){
     case "free": openBooster(false); break;
-    case "gameplay": if(game&&game.slug==="kart") KART.open(); else if(game&&game.slug==="flappy") playFlappy(); else if(game&&game.slug==="cloche") playCloche(); else if(game&&game.slug==="brillance") playBrill(); else if(game&&game.slug==="rush") playRush(); break;
+    case "gameplay": if(game&&game.slug==="kart") KART.open(); else if(game&&game.slug==="flappy") playFlappy(); else if(game&&game.slug==="cloche") playCloche(); else if(game&&game.slug==="brillance") playBrill(); else if(game&&game.slug==="rush") playRush(); else if(game&&game.slug==="couleurs") playCouleurs(); break;
     case "catpass": {const C=(charmSt&&charmSt.cfg)||{}; if(!confirm(`Payer ${C.cat_pay} bidons pour que le Chat Noir parte chez un joueur tiré au sort ?`)) break; t.disabled=true; await act(()=>rpc("cat_pass",{}),"Ouf ! Le Chat Noir est parti chez quelqu'un d'autre."); break}
     case "steal": {t.disabled=true; await act(()=>rpc("clover_steal",{}),r=>r&&r.ok?"Bien joué ! Le Trèfle à 4 feuilles est à toi.":`Raté ! Tes ${r?r.cost:""} bidons partent chez son propriétaire.`); break}
     case "paid": t.disabled=true; await buyBooster(); break;
